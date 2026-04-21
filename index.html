@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido de Namoro</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+        color: #fff;
+        padding: 0 10px;
+    }
+
+    button {
+        padding: 15px 25px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        position: fixed;
+        transition: 0.2s;
+    }
+
+    #yesBtn {
+        background-color: #4CAF50;
+        color: white;
+        left: 35%;
+        top: 65%;
+    }
+
+    #noBtn {
+        background-color: #f44336;
+        color: white;
+        left: 55%;
+        top: 65%;
+    }
+
+    .success-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #ff758c;
+
+        display: none;
+        justify-content: center;
+        align-items: center;
+
+        text-align: center;
+        color: white;
+
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .success-text {
+        font-size: 2rem;
+        max-width: 90%;
+        word-wrap: break-word;
+        line-height: 1.4;
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 2rem;
+        }
+
+        .success-text {
+            font-size: 1.5rem;
+        }
+
+        #yesBtn {
+            left: 25%;
+            top: 70%;
+        }
+
+        #noBtn {
+            left: 55%;
+            top: 70%;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Você quer namorar comigo?</h1>
+</div>
+
+<button id="yesBtn">Sim</button>
+<button id="noBtn">Não</button>
+
+<div class="success-screen" id="successScreen">
+    <div class="success-text">
+        💖 Você escolheu por livre e espontânea vontade 💖
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const successScreen = document.getElementById("successScreen");
+
+function moveButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    let newX, newY;
+
+    do {
+        newX = Math.random() * maxX;
+        newY = Math.random() * maxY;
+    } while (
+        Math.abs(newX - yesBtn.offsetLeft) < 120 &&
+        Math.abs(newY - yesBtn.offsetTop) < 60
+    );
+
+    noBtn.style.left = newX + "px";
+    noBtn.style.top = newY + "px";
+}
+
+// Desktop (hover)
+noBtn.addEventListener("mouseover", () => {
+    if (window.innerWidth > 768) {
+        moveButton();
+    }
+});
+
+// Celular (clique)
+noBtn.addEventListener("click", (e) => {
+    if (window.innerWidth <= 768) {
+        e.preventDefault();
+        moveButton();
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    successScreen.style.display = "flex";
+});
+</script>
+
+</body>
+</html>
